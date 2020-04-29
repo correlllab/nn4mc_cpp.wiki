@@ -24,9 +24,19 @@ git checkout testing_templates
 
 Now you are in the testing branch. Within this branch go to the `testing_output_files/src` folder. Whenever a new code is generated (I set out the generated codes to do to the `testing_output_files/` folder), you can import the headers that you want to read into Python this way:
 
+```
+%module example
+%{
+#include "../code_test/activations.h"
+%}
+```
+
 Go to `testing_output_files/src` and run:
 
 ```
+swig -python activations.i
+g++ -fPIC -c activations_wrap.c -I/usr/include/python3.5
+ld -shared *.o activations_wrap.o  -o _activations.so 
 ```
 
 
