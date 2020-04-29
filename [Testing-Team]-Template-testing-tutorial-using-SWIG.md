@@ -19,8 +19,5 @@ git fetch origin
 Then set a local branch to track the remote testing branch.
 ```
 git branch --track [testing_templates] origin/testing_templates
-```
-
-```
 git checkout testing_templates
 ```
