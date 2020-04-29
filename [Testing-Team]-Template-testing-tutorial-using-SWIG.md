@@ -3,5 +3,5 @@
 #### Ubuntu:
 ```sudo apt-get install -y swig```
 
-##### Microsoft:
+##### Apple OSX:
 ```brew install swig```
