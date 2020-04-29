@@ -21,3 +21,12 @@ Then set a local branch to track the remote testing branch.
 git branch --track [testing_templates] origin/testing_templates
 git checkout testing_templates
 ```
+
+Now you are in the testing branch. Within this branch go to the `testing_output_files/src` folder. Whenever a new code is generated (I set out the generated codes to do to the `testing_output_files/` folder), you can import the headers that you want to read into Python this way:
+
+Go to `testing_output_files/src` and run:
+
+```
+```
+
+
