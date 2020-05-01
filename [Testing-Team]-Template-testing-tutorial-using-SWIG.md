@@ -31,7 +31,7 @@ $ git branch --track [testing_templates] origin/testing_templates
 $ git checkout testing_templates
 ```
 
-Now you are in the testing branch. Within this branch go to the `testing_output_files/src` folder. Whenever a new code is generated (I set out the generated codes to do to the `testing_output_files/` folder), you can import the headers that you want to read into Python this way:
+Now you are in the testing branch. Within this branch go to the `post_test/` folder. Whenever a new code is generated (I set out the generated codes to do to the `post_test/` folder), you can import the headers that you want to read into Python this way:
 
 **activations.i:**
 ```
