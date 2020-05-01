@@ -51,10 +51,10 @@ $ ld -shared *.o activations_wrap.o  -o _activations.so
 
 #### For Apple computers:
 ```
-$ swig -c++ -python activations.i
-$ g++ -O2 -fPIC -c activations.cxx
-$ g++ -O2 -fPIC -c activations_wrap.cxx -I/usr/include/python3.7
-$ g++ -lpython -dynamiclib activations.o -o _activations.so
+$ swig -python -o activation_wrap.cpp activation.i
+$ g++ -c -arch i386 -fPIC activations.cpp -o activation.o
+$ g++ -c -arch i386 -fPIC activation_wrap.cpp -o activation.o   -I/usr/local/Cellar/python@2/2.7.16/Frameworks/Python.framework/Versions/2.7/include/python2.7/   -L/usr/local/Cellar/python@2/2.7.16/Frameworks/Python.framework/Versions/2.7/include/python2.7/
+$ ld -bundle -flat_namespace -undefined suppress -o _activation.so *.o
 ```
 
 If you get an error that says that `Python.h` wasn't found, that means that the include path in the second command is wrong or doesn't lead to the right folders. To find where python is installed in you Mac type:
