@@ -45,7 +45,7 @@ $ ld -shared *.o activations_wrap.o  -o _activations.so
 $ swig -c++ -python activations.i
 $ g++ -O2 -fPIC -c activations.cxx
 $ g++ -O2 -fPIC -c activations_wrap.cxx -I/usr/include/python3.7
-$ g++ -lpython -dynamiclib activations.o activations_wrap.o -o _activations.so
+$ g++ -lpython -dynamiclib activations.o -o _activations.so
 ```
 
 If you get an error that says that `Python.h` wasn't found, that means that the include path in the second command is wrong or doesn't lead to the right folders. To find where python is installed in you Mac type:
