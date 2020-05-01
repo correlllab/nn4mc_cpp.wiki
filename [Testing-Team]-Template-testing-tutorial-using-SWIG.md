@@ -53,7 +53,8 @@ $ ld -shared *.o activations_wrap.o  -o _activations.so
 ```
 $ swig -python -o activation_wrap.cpp activation.i
 $ g++ -c -arch i386 -fPIC activations.cpp -o activation.o
-$ g++ -c -arch i386 -fPIC activation_wrap.cpp -o activation.o   -I/usr/local/Cellar/python@2/2.7.16/Frameworks/Python.framework/Versions/2.7/include/python2.7/   -L/usr/local/Cellar/python@2/2.7.16/Frameworks/Python.framework/Versions/2.7/include/python2.7/
+$ g++ -c -arch i386 -fPIC activation_wrap.cpp -o activation.o   -I/usr/local/Cellar/python@2/2.7.16/Frameworks/Python.framework/Versions/2.7/include/python2.7/ \
+-L/usr/local/Cellar/python@2/2.7.16/Frameworks/Python.framework/Versions/2.7/include/python2.7/
 $ ld -bundle -flat_namespace -undefined suppress -o _activation.so *.o
 ```
 
