@@ -1,3 +1,6 @@
+*Good online tutorial found here:* https://expobrain.net/2011/01/23/swig-tutorial-for-mac-os-x/
+
+
 ##### Do I need to have figured out `nn4mc`'s full installation before this? 
 Not necessarily
 
