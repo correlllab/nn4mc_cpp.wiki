@@ -24,13 +24,13 @@ $ git checkout testing_templates
 
 Now you are in the testing branch. Within this branch go to the `testing_output_files/src` folder. Whenever a new code is generated (I set out the generated codes to do to the `testing_output_files/` folder), you can import the headers that you want to read into Python this way:
 
+activations.i:
 ```
-%module example
+%module activations
 %{
 #include "../code_test/activations.h"
 %}
 ```
-
 Go to `testing_output_files/src` and run:
 
 #### For Ubuntu:
@@ -42,9 +42,10 @@ $ ld -shared *.o activations_wrap.o  -o _activations.so
 
 #### For Apple computers:
 ```
-$ swig -python activations.i
-$ g++ -fPIC -c activations_wrap.c -I/usr/include/python3.7
-$ ld -shared *.o activations_wrap.o  -o _activations.so 
+$ swig -c++ -python activations.i
+$ g++ -O2 -fPIC -c activations.cxx
+$ g++ -O2 -fPIC -c activations_wrap.cxx -I/usr/include/python3.7
+$ g++ -lpython -dynamiclib activations.o activations_wrap.o -o _activations.so
 ```
 
 If you get an error that says that `Python.h` wasn't found, that means that the include path in the second command is wrong or doesn't lead to the right folders. To find where python is installed in you Mac type:
@@ -52,3 +53,5 @@ If you get an error that says that `Python.h` wasn't found, that means that the 
 ```
 $ find / -name 'Python.h'
 ```
+
+Then substitute the path after the `-I` part of the command for the path that you found using `find`. 
