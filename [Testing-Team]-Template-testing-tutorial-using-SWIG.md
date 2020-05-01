@@ -33,7 +33,7 @@ $ git checkout testing_templates
 
 Now you are in the testing branch. Within this branch go to the `testing_output_files/src` folder. Whenever a new code is generated (I set out the generated codes to do to the `testing_output_files/` folder), you can import the headers that you want to read into Python this way:
 
-activations.i:
+**activations.i:**
 ```
 /* File: activation.i:
 
@@ -105,7 +105,7 @@ $ ld -bundle -flat_namespace -undefined suppress -o _activation.so *.o
 
 Then, when building your testing module, make sure you import the c code (now Python code) as:
 
-testing_module.py
+**testing_module.py:**
 ```
 import activation
 ```
