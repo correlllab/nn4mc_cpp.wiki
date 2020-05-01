@@ -108,6 +108,8 @@ Then, when building your testing module, make sure you import the c code (now Py
 **testing_module.py:**
 ```
 import activation
+
+[Your Python code]
 ```
 
 If you get an error that says that `Python.h` wasn't found, that means that the include path in the second command is wrong or doesn't lead to the right folders. To find where python is installed in you Mac type:
