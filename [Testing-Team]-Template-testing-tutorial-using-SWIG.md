@@ -111,6 +111,8 @@ import activation
 [Your Python code]
 ```
 
+To access the functions specified in the `activation` module, just type, for example, `activation.softmax()`. 
+
 If you get an error that says that `Python.h` wasn't found, that means that the include path in the second command is wrong or doesn't lead to the right folders. To find where python is installed in you Mac type:
 
 ```
