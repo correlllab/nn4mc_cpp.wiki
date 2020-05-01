@@ -35,10 +35,54 @@ Now you are in the testing branch. Within this branch go to the `testing_output_
 
 activations.i:
 ```
-%module activations
+/* File: activation.i:
+
+    This is the file that gives us enough to wrap the code. 
+    Here we introduce headers that import the functions or header
+    files. Since activations.h also imports all of the function 
+    prototypes from activation.cpp, you only need to import the 
+    header.
+*/
+
+%module activation
 %{
-#include "../code_test/activations.h"
+ extern float activate(float input, int output_shape, char type);
+ 
+ extern float sigmoid(float input);
+ 
+ extern float softplus(float input);
+ 
+ extern float softsign(float input);
+ 
+ extern float hard_sigmoid(float input);
+ 
+ extern float exponential(float input);
+ 
+ extern float relu(float input);
+ 
+ extern float hyper_tan(float input);
+ 
+ extern float softmax(float input, int output_shape);
+
 %}
+
+ extern float activate(float input, int output_shape, char type);
+ 
+ extern float sigmoid(float input);
+ 
+ extern float softplus(float input);
+ 
+ extern float softsign(float input);
+ 
+ extern float hard_sigmoid(float input);
+ 
+ extern float exponential(float input);
+ 
+ extern float relu(float input);
+ 
+ extern float hyper_tan(float input);
+ 
+ extern float softmax(float input, int output_shape);
 ```
 Go to `testing_output_files/src` and run:
 
@@ -57,6 +101,13 @@ $ g++ -c -arch i386 -fPIC activation_wrap.cpp -o activation.o \
 -I/usr/local/Cellar/python@2/2.7.16/Frameworks/Python.framework/Versions/2.7/include/python2.7/ \
 -L/usr/local/Cellar/python@2/2.7.16/Frameworks/Python.framework/Versions/2.7/include/python2.7/
 $ ld -bundle -flat_namespace -undefined suppress -o _activation.so *.o
+```
+
+Then, when building your testing module, make sure you import the c code (now Python code) as:
+
+testing_module.py
+```
+import activation
 ```
 
 If you get an error that says that `Python.h` wasn't found, that means that the include path in the second command is wrong or doesn't lead to the right folders. To find where python is installed in you Mac type:
