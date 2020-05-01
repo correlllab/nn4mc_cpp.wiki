@@ -9,6 +9,12 @@ Not necessarily
 ##### Mac OSX:
 ```$ brew install swig```
 
+Also make sure you have hdf5 installed in your Mac, you can get it through:
+
+```
+$ conda install -c anaconda hdf5 
+```
+
 ## Step 1: Acquire the testing branch called `testing_templates`:
 
 You can use your favorite method, but if you have to Google it just do this:
@@ -54,4 +60,10 @@ If you get an error that says that `Python.h` wasn't found, that means that the 
 $ find / -name 'Python.h'
 ```
 
-Then substitute the path after the `-I` part of the command for the path that you found using `find`. 
+Then substitute the path after the `-I` part of the command for the path that you found using `find`.
+
+If you get an error saying `ld: symbol(s) not found for architecture x86_64`, then substitute the last command for:
+
+```
+clang $(python3-config --ldflags) -dynamiclib activations_wrap.o activations.o -o _activations.so
+```
