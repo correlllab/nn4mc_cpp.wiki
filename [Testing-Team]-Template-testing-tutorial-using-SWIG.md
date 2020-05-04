@@ -86,7 +86,7 @@ Go to `testing_output_files/src` and run:
 ```
 $ swig -python -I/../code_test/*.cpp -o activation_wrap.cpp activation.i
 $ g++ -fPIC -I/../code_test/*.cpp -c activation_wrap.cpp -I/usr/include/python3.5
-$ ld -shared *.o activations_wrap.o  -o _activations.so 
+$ ld -shared -flat_namespace -undefined suppress -o _activation.so *.o
 ```
 
 #### For Apple computers:
