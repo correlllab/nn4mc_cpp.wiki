@@ -28,7 +28,7 @@ $ git branch --track [testing_templates] origin/testing_templates
 $ git checkout testing_templates
 ```
 
-Now you are in the testing branch. Within this branch go to the `testing_output_files/` folder. Whenever a new code is generated (I set out the generated codes to do to the `testing_output_files/' folder), 
+Now you are in the testing branch. Within this branch go to the `testing_output_files/` folder. Whenever a new code is generated (I set out the generated codes to do to the `testing_output_files/src/activation' folder), 
 
 For this example I'm going to be testing `activations.cpp` you can import the function prototypes that you want to read into Python this way:
 
@@ -43,8 +43,8 @@ For this example I'm going to be testing `activations.cpp` you can import the fu
     header.
 */
 
-%include "../code_test/activations.cpp"
-%include "../code_test/activations.h"
+%include "../../code_test/activations.cpp"
+%include "../../code_test/activations.h"
 %module activation
 %{
  extern float activate(float input, int output_shape, char type);
@@ -90,9 +90,13 @@ Go to `testing_output_files/src` and run:
 #### For Ubuntu:
 ```
 $ swig -python -c++ activation.i
-$ c++ -c -fpic ../code_test/activations.cpp
+$ c++ -c -fpic ../../code_test/activations.cpp
+$ c++ -c -fpic activation_wrap.cxx -I/usr/include/python3.5
 $ c++ -shared activations.o activation_wrap.o -o _activation.so
+
 ```
+
+To test if it worked just type `$ python3.5 -c "import activation"` into the command line and if there are no import errors you are ready to go. 
 
 #### For Apple computers:
 ```
@@ -108,6 +112,15 @@ Then, when building your testing module, make sure you import the c code (now Py
 **testing_module.py:**
 ```
 import activation
+[...]
+
+class ActivationTest(TemplateTest):
+     def __init__(self):
+          [...]
+     def individual_functions_test(self):
+          [...]
+     def passes(self)->bool:
+          [...] # this method is necessary to all TemplateTest objects
 
 [Your Python code]
 ```
