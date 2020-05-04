@@ -97,7 +97,8 @@ $ c++ -shared activations.o activation_wrap.o -o _activation.so
 
 ```
 
-To test if it worked just type `$ python3.5 -c "import activation"` into the command line and if there are no import errors you are ready to go. 
+If you compile this wrapper in python3.5, you should feel free to use it for python conda versions >=3.5. 
+ For example, to test if it worked just type `$ python3.7 -c "import activation"` into the command line and if there are no import errors you are ready to go. 
 
 #### For Apple computers:
 ```
@@ -127,7 +128,7 @@ class ActivationTest(TemplateTest):
 [Your Python code]
 ```
 
-To access the functions specified in the `activation` module, just type, for example, `activation.softmax()`. 
+To access the functions specified in the `activation` module, just type, for example, `activation.sigmoid(3.5)`. 
 
 If you get an error that says that `Python.h` wasn't found, that means that the include path in the second command is wrong or doesn't lead to the right folders. To find where python is installed in you Mac type:
 
