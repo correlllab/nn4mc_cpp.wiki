@@ -27,6 +27,7 @@ Then set a local branch to track the remote testing branch.
 $ git branch --track [testing_templates] origin/testing_templates
 $ git checkout testing_templates
 ```
+In this branch, all of the generated code from nn4mc will appear under the file called `testing_output_files/` in root.
 
 Now you are in the testing branch. Within this branch go to the `testing_output_files/` folder. Whenever a new code is generated (I set out the generated codes to do to the `testing_output_files/src/activation' folder), 
 
