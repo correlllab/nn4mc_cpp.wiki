@@ -112,6 +112,7 @@ Then, when building your testing module, make sure you import the c code (now Py
 **testing_module.py:**
 ```
 import activation
+from testing_output_files.template_test import TemplateTest
 [...]
 
 class ActivationTest(TemplateTest):
