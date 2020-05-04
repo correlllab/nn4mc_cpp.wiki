@@ -7,7 +7,10 @@ Not necessarily
 ### Installing SWIG:
 
 ##### Ubuntu:
-```$ sudo apt-get install -y swig```
+```
+$ sudo apt-get install -y swig
+$ sudo apt-get install python-dev
+```
 
 ##### Mac OSX:
 ```$ brew install swig```
@@ -84,9 +87,9 @@ Go to `testing_output_files/src` and run:
 
 #### For Ubuntu:
 ```
-$ swig -python -I/../code_test/*.cpp -o activation_wrap.cpp activation.i
-$ g++ -fPIC -I/../code_test/*.cpp -c activation_wrap.cpp -L/../code_test/*.cpp -I/usr/include/python3.5
-$ g++ -shared activation_wrap.o -o _activation.so -L/../code_test/*.cpp -I/../code_test/*.cpp
+$ swig -python activation.i
+$ gcc -c -fpic activation_wrap.c ../code_test/activations.cpp -I/usr/include/python2.7
+$ gcc -shared activations.o activation_wrap.o -o _activation.so
 ```
 
 #### For Apple computers:
