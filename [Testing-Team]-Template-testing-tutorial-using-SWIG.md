@@ -43,6 +43,8 @@ For this example I'm going to be testing `activations.cpp` you can import the fu
     header.
 */
 
+%include "../code_test/activations.cpp"
+%include "../code_test/activations.h"
 %module activation
 %{
  extern float activate(float input, int output_shape, char type);
@@ -87,9 +89,9 @@ Go to `testing_output_files/src` and run:
 
 #### For Ubuntu:
 ```
-$ swig -python activation.i
-$ gcc -fpic -c -I/usr/include/python2.7 -I/usr/lib/python2.7/config ../code_test/activations.cpp activation_wrap.c
-$ gcc -shared activations.o activation_wrap.o -o _activation.so
+$ swig -python -c++ activation.i
+$ c++ -c -fpic ../code_test/activations.cpp
+$ c++ -shared activations.o activation_wrap.o -o _activation.so
 ```
 
 #### For Apple computers:
