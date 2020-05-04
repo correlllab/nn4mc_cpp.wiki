@@ -134,6 +134,8 @@ If you get an error that says that `Python.h` wasn't found, that means that the 
 $ find / -name 'Python.h'
 ```
 
+**for Linux machines**: `sudo apt-get install python-dev`
+
 Then substitute the path after the `-I` part of the command for the path that you found using `find`.
 
 If you get an error saying `ld: symbol(s) not found for architecture x86_64`, then substitute the last command for:
