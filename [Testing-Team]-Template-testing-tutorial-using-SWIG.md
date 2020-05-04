@@ -108,11 +108,10 @@ If you compile this wrapper in python3.5, you should feel free to use it for pyt
 
 #### For Apple computers:
 ```
-$ swig -python -o activation_wrap.cpp activation.i
-$ g++ -c -arch i386 -fPIC activations.cpp -o activation.o
-$ g++ -c -arch i386 -fPIC activation_wrap.cpp -o activation.o \
--I/usr/local/Cellar/python@2/2.7.16/Frameworks/Python.framework/Versions/2.7/include/python2.7/
-$ ld -bundle -flat_namespace -undefined suppress -o _activation.so *.o
+$ swig -python -c++ activation.i
+$ c++ -c -fpic ../../code_test/activations.cpp
+$ c++ -c -fpic activation_wrap.cxx -I/usr/local/Cellar/python/3.7.7/Frameworks/Python.framework/Versions/3.7/include/python3.7m
+$ c++ -bundle -flat_namespace activations.o activation_wrap.o -undefined suppress -o _activation.so
 ```
 
 Then, when building your testing module, make sure you import the c code (now Python code) as:
