@@ -88,7 +88,7 @@ Go to `testing_output_files/src` and run:
 #### For Ubuntu:
 ```
 $ swig -python activation.i
-$ gcc -c -fpic activation_wrap.c ../code_test/activations.cpp -I/usr/include/python2.7
+$ gcc -fpic -c -I/usr/include/python2.7 -I/usr/lib/python2.7/config ../code_test/activations.cpp activation_wrap.c
 $ gcc -shared activations.o activation_wrap.o -o _activation.so
 ```
 
