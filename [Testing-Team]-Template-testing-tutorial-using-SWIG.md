@@ -25,7 +25,7 @@ $ git branch --track [testing_templates] origin/testing_templates
 $ git checkout testing_templates
 ```
 
-Now you are in the testing branch. Within this branch go to the `post_test/` folder. Whenever a new code is generated (I set out the generated codes to do to the `post_test/` folder), 
+Now you are in the testing branch. Within this branch go to the `testing_output_files/` folder. Whenever a new code is generated (I set out the generated codes to do to the `testing_output_files/' folder), 
 
 For this example I'm going to be testing `activations.cpp` you can import the function prototypes that you want to read into Python this way:
 
@@ -84,7 +84,7 @@ Go to `testing_output_files/src` and run:
 
 #### For Ubuntu:
 ```
-$ swig -python activations.i
+$ swig -python -I/../code_test/*.cpp -o activation_wrap.cpp activation.i
 $ g++ -fPIC -c activations_wrap.c -I/usr/include/python3.5
 $ ld -shared *.o activations_wrap.o  -o _activations.so 
 ```
