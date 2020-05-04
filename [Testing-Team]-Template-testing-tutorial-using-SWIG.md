@@ -6,7 +6,7 @@ Not necessarily
 
 ### Installing SWIG:
 
-##### Ubuntu:
+##### Linux:
 ```
 $ sudo apt-get install -y swig
 $ sudo apt-get install python-dev
@@ -87,7 +87,7 @@ For this example I'm going to be testing `activations.cpp` you can import the fu
 ```
 Go to `testing_output_files/src` and run:
 
-#### For Ubuntu:
+#### For Linux:
 ```
 $ swig -python -c++ activation.i
 $ c++ -c -fpic ../../code_test/activations.cpp
