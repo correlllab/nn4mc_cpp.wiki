@@ -29,7 +29,11 @@ $ git checkout testing_templates
 ```
 In this branch, all of the generated code from nn4mc will appear under the file called `testing_output_files/` in root.
 
-Now you are in the testing branch. Within this branch go to the `testing_output_files/` folder. Whenever a new code is generated (I set out the generated codes to do to the `testing_output_files/src/activation' folder), 
+Now you are in the testing branch. Within this branch go to the `testing_output_files/` folder. Whenever a new code is generated (I set out the generated codes to do to the `testing_output_files/src/activation' folder).
+
+If you are interested in testing `activation.cpp`, it should already be good to go and just type `python3.7 -c "import activation" if there are no errors you should be able to start building testing code. However, if there are errors or you want to test code that is not wrapped yet, you might have to use the following instructions to wrap the code to be tested:
+
+#### Building new wrapper code:
 
 For this example I'm going to be testing `activations.cpp` you can import the function prototypes that you want to read into Python this way:
 
