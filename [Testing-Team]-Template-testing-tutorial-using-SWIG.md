@@ -33,7 +33,7 @@ Now you are in the testing branch. Within this branch go to the `testing_output_
 
 #### Testing `activation` module [Etash]:
 
-Go to `testing_output_files/src/activation/` If you are interested in testing `activation.cpp`, it should already be good to go and just type `python3.7 -c "import activation" if there are no errors you should be able to start building testing code. However, if there are errors or you want to test code that is not wrapped yet, you might have to use the following instructions to wrap the code to be tested. If it needs compiling go to [these instructions](#for-apple-computers)
+Go to `testing_output_files/src/activation/` If you are interested in testing `activation.cpp`, it should already be good to go and just type `python3.7 -c "import activation" if there are no errors you should be able to start building testing code. However, if there are errors or you want to test code that is not wrapped yet, you might have to use the following instructions to wrap the code to be tested. If it needs compiling go to [these instructions](#for-apple-computers).
 
 #### Building new wrapper code:
 
