@@ -12,12 +12,6 @@ Not necessarily
 ##### Mac OSX:
 ```$ brew install swig```
 
-Also make sure you have hdf5 installed in your Mac, you can get it through:
-
-```
-$ conda install -c anaconda hdf5 
-```
-
 ## Step 1: Acquire the testing branch called `testing_templates`:
 
 You can use your favorite method, but if you have to Google it just do this:
