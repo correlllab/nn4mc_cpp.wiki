@@ -108,7 +108,7 @@ $ c++ -shared activations.o activation_wrap.o -o _activation.so
 If you compile this wrapper in python3.5, you should feel free to use it for python conda versions >=3.5. 
  For example, to test if it worked just type `$ python3.7 -c "import activation"` into the command line and if there are no import errors you are ready to go. 
 
-#apple-users
+(#apple-users)
 #### For Apple computers:
 ```
 $ swig -python -c++ activation.i
