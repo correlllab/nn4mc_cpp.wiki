@@ -33,7 +33,7 @@ $ git checkout testing_templates
 
 Now you are in the testing branch. Within this branch go to the `post_test/` folder. Whenever a new code is generated (I set out the generated codes to do to the `post_test/` folder), 
 
-For this example I'm going to be testing `activations.cpp` you can import the headers that you want to read into Python this way:
+For this example I'm going to be testing `activations.cpp` you can import the function prototypes that you want to read into Python this way:
 
 **activations.i:**
 ```
