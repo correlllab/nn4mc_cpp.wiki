@@ -94,6 +94,8 @@ For this example I'm going to be testing `activations.cpp` you can import the fu
 ```
 Go to `testing_output_files/src` and run:
 
+## Step 2: Wrap the code into a Python module:
+
 #### For Linux:
 ```
 $ swig -python -c++ activation.i
@@ -113,6 +115,7 @@ $ c++ -c -fpic ../../code_test/activations.cpp
 $ c++ -c -fpic activation_wrap.cxx -I/usr/local/Cellar/python/3.7.7/Frameworks/Python.framework/Versions/3.7/include/python3.7m
 $ c++ -bundle -flat_namespace activations.o activation_wrap.o -undefined suppress -o _activation.so
 ```
+### Step 3: Build your testing module:
 
 Then, when building your testing module, make sure you import the c code (now Python code) as:
 
