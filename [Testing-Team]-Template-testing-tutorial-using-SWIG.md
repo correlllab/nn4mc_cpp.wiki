@@ -9,7 +9,7 @@ Not necessarily
 ##### Linux:
 ```
 $ sudo apt-get install -y swig
-$ sudo apt-get install python-dev
+$ sudo apt-get install python-dev #doesn't hurt to have
 ```
 
 ##### Mac OSX:
