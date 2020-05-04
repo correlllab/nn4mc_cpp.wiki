@@ -1,6 +1,6 @@
 *Good online tutorial for Mac users found here:* https://expobrain.net/2011/01/23/swig-tutorial-for-mac-os-x/
 
-**Q & A**
+**Q & A:**
 > **Do I need to have figured out `nn4mc`'s full installation before this?** (Including nlohmann-json and h5cpp) Not necessarily
 
 ### Installing SWIG:
