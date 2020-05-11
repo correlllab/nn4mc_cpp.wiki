@@ -155,3 +155,5 @@ clang $(python3-config --ldflags) -dynamiclib activations_wrap.o activations.o -
 ### Possible errors:
 
 - [Underfined symbol error](https://stackoverflow.com/a/45779024)
+
+In short, undefined symbol may occur when the function prototype in the `.h` file is different than the implementation in the `.cpp`.
