@@ -152,3 +152,6 @@ If you get an error saying `ld: symbol(s) not found for architecture x86_64`, th
 ```
 clang $(python3-config --ldflags) -dynamiclib activations_wrap.o activations.o -o _activations.so
 ```
+### Possible errors:
+
+- [Underfined symbol error](https://stackoverflow.com/a/45779024)
