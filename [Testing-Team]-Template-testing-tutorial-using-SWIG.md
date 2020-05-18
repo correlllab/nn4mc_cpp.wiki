@@ -168,3 +168,7 @@ $ c++ -c -fpic ../../code_test/conv1d.cpp ../../code_test/activations.cpp
 $ c++ -c -fpic conv1d_wrap.cxx -I/usr/local/Cellar/python/3.7.7/Frameworks/Python.framework/Versions/3.7/include/python3.7m
 $ c++ -bundle -flat_namespace conv1d.o activations.o conv1d_wrap.o -undefined suppress -o _conv1d.so
 ```
+
+### Handling the `const float *` issue:
+
+[Link to guide on this](http://sebastian-mader.net/programming/interfacing-c-c-and-python-using-swig/)
