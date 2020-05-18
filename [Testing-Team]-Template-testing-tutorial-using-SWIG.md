@@ -178,7 +178,8 @@ See the path that gets printed from there and include that path in the following
 
 ```
 $ swig -python -c++ conv1d.i
-$  c++ -c -fpic **-I/Users/sarahaguasvivas/anaconda3/lib/python3.7/site-packages/numpy/core/include ** ../../code_test/conv1d.cpp ../../code_test/activations.cpp
-$ c++ -c -fpic conv1d_wrap.cxx -I/usr/local/Cellar/python/3.7.7/Frameworks/Python.framework/Versions/3.7/include/python3.7m **-I/Users/sarahaguasvivas/anaconda3/lib/python3.7/site-packages/numpy/core/include **
+$  c++ -c -fpic -I/Users/sarahaguasvivas/anaconda3/lib/python3.7/site-packages/numpy/core/include 
+ ../../code_test/conv1d.cpp ../../code_test/activations.cpp
+$ c++ -c -fpic conv1d_wrap.cxx -I/usr/local/Cellar/python/3.7.7/Frameworks/Python.framework/Versions/3.7/include/python3.7m -I/Users/sarahaguasvivas/anaconda3/lib/python3.7/site-packages/numpy/core/include
 $ c++ -bundle -flat_namespace conv1d.o activations.o conv1d_wrap.o -undefined suppress -o _conv1d.so
 ```
