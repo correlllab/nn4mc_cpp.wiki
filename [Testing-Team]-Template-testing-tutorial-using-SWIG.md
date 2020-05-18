@@ -1,5 +1,5 @@
-- [Guide to sending pointers and arrays into SWIG functions](http://www.swig.org/Doc1.1/HTML/Typemaps.html)
-
+- [SWIG Typemaps Interface](http://www.swig.org/Doc1.1/HTML/Typemaps.html)
+- [SWIG Numpy Interface](https://numpy.org/devdocs/reference/swig.interface-file.html)
 **Q & A:**
 > **Do I need to have figured out `nn4mc`'s full installation before this?** (Including nlohmann-json and h5cpp) Not necessarily
 
