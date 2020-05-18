@@ -157,3 +157,14 @@ clang $(python3-config --ldflags) -dynamiclib activations_wrap.o activations.o -
 - [Underfined symbol error](https://stackoverflow.com/a/45779024)
 
 In short, undefined symbol may occur when the function prototype in the `.h` file is different than the implementation in the `.cpp`.
+
+### Example: Let's test a file that requires other code
+
+In this case I'll be testing `conv1d`, which requires `activation.cpp`'s functions. Here is the list of commands (for MacOS):
+
+```
+$ swig -python -c++ conv1d.i
+$ c++ -c -fpic ../../code_test/conv1d.cpp ../../code_test/activations.cpp
+$ c++ -c -fpic conv1d_wrap.cxx -I/usr/local/Cellar/python/3.7.7/Frameworks/Python.framework/Versions/3.7/include/python3.7m
+$ c++ -bundle -flat_namespace conv1d.o activations.o conv1d_wrap.o -undefined suppress -o _conv1d.so
+```
