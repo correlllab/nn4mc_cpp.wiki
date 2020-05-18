@@ -174,3 +174,9 @@ $ c++ -bundle -flat_namespace conv1d.o activations.o conv1d_wrap.o -undefined su
 ### Handling the `const float *` issue:
 
 [Link to guide on this](http://sebastian-mader.net/programming/interfacing-c-c-and-python-using-swig/)
+
+Go to the `testing_output_files/` and run 👍 
+```
+$ python setup.py build
+```
+
